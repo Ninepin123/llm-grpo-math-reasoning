@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grpo-math-reasoning"
+version = "0.1.0"
+description = "GRPO (RL with verifiable rewards) on GSM8K for a small LLM, benchmarked against the base model and an SFT baseline."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ninepin123" }]
+keywords = ["reinforcement-learning", "grpo", "trl", "gsm8k", "llm", "reasoning"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# torch is intentionally unpinned here; install a CUDA build separately if needed,
+# e.g. `pip install torch --index-url https://download.pytorch.org/whl/cu128`.
+dependencies = [
+    "torch>=2.2",
+    "transformers>=4.46",
+    "trl>=0.13",
+    "peft>=0.12",
+    "accelerate>=0.34",
+    "datasets>=2.20",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+app = ["gradio>=4.44"]
+bnb = ["bitsandbytes>=0.43"]
+
+[project.urls]
+Repository = "https://github.com/Ninepin123/llm-grpo-math-reasoning"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

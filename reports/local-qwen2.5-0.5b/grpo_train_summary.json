@@ -1,0 +1,33 @@
+{
+  "stage": "grpo",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "init_from": "sft",
+  "dtype": "bf16",
+  "n_train": 2000,
+  "trainable_parameters": 8798208,
+  "total_parameters": 502830976,
+  "trainable_percent": 1.7497346861940344,
+  "runtime_seconds": 6969.5,
+  "peak_gpu_memory_gb": 5.515,
+  "hyperparameters": {
+    "max_steps": 250,
+    "num_generations": 4,
+    "per_device_train_batch_size": 8,
+    "gradient_accumulation_steps": 2,
+    "generation_batch_size": null,
+    "max_completion_length": 320,
+    "learning_rate": 2e-05,
+    "beta": 0.04,
+    "temperature": 0.9,
+    "reward_weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "loss_type": "dapo",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": "all-linear"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "stage": "sft",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dtype": "bf16",
+  "n_train": 2000,
+  "trainable_parameters": 8798208,
+  "total_parameters": 502830976,
+  "trainable_percent": 1.7497346861940344,
+  "runtime_seconds": 751.8,
+  "peak_gpu_memory_gb": 3.091,
+  "hyperparameters": {
+    "max_steps": null,
+    "num_train_epochs": 1,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 0.0001,
+    "max_length": 768,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_target_modules": "all-linear"
+  }
+}

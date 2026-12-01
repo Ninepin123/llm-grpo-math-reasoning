@@ -1,0 +1,51 @@
+# Tiny end-to-end run: finishes in a few minutes on the 4 GB RTX 3050 Ti laptop.
+# Verifies the whole pipeline (SFT -> GRPO -> eval -> report) without real training.
+run_name: smoke
+seed: 42
+report_to: none
+dataloader_num_workers: 0
+
+model:
+  name: Qwen/Qwen2.5-0.5B-Instruct
+  dtype: auto # bf16 on the laptop (Ampere), fp16 on a T4
+  load_in_4bit: false
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: all-linear
+
+sft:
+  n_train: 64
+  max_steps: 10
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 2
+  learning_rate: 1.0e-4
+  max_length: 768
+  logging_steps: 2
+
+grpo:
+  # DeepSeek-R1 style: start GRPO from the merged SFT model. The base model
+  # ignores the <answer> tag format, so RL from base sees almost no reward.
+  # The smoke run uses the same path as the real runs (exercises the merge).
+  init_from: sft
+  n_train: 32
+  max_steps: 5
+  num_generations: 4
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 2 # generation batch 8, divisible by num_generations 4
+  max_completion_length: 128
+  learning_rate: 1.0e-5
+  beta: 0.04
+  temperature: 0.9
+  logging_steps: 1
+  reward_weights: [1.0, 1.0, 1.0] # correctness (1.0), format (0.2), numeric (0.1) used as-is
+  use_vllm: false
+  gradient_checkpointing: true
+  loss_type: dapo
+
+eval:
+  n_test: 16
+  max_new_tokens: 256
+  batch_size: 16

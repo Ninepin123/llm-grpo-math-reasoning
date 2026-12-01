@@ -1,0 +1,13 @@
+{
+  "variant": "sft",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "outputs/local-qwen2.5-0.5b/sft_adapter",
+  "n_examples": 500,
+  "max_new_tokens": 512,
+  "accuracy": 0.332,
+  "strict_accuracy": 0.332,
+  "format_compliance": 0.998,
+  "answer_parse_rate": 0.998,
+  "mean_completion_tokens": 92.924,
+  "runtime_seconds": 204.6
+}

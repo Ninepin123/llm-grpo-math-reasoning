@@ -1,0 +1,13 @@
+{
+  "variant": "grpo",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "outputs/local-qwen2.5-0.5b/grpo_adapter",
+  "n_examples": 500,
+  "max_new_tokens": 512,
+  "accuracy": 0.368,
+  "strict_accuracy": 0.368,
+  "format_compliance": 1.0,
+  "answer_parse_rate": 1.0,
+  "mean_completion_tokens": 96.56,
+  "runtime_seconds": 189.3
+}
